@@ -76,4 +76,6 @@ My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The I
 - IPs and ports : SOC alerts report source IP, destination IP, and destination port. This lab practiced reading them quickly.
 
 ## What I learned
-- A web connection follows a fixed order : DNS lookup, then TCP handshake, then HTTP (readable) or HTTP
+- A web connection follows a fixed order : DNS lookup, then TCP handshake, then HTTP (readable) or HTTPS (encrypted).
+- Source ports are random and temporary, while destination ports identify the service (53, 80, 443).
+- 
