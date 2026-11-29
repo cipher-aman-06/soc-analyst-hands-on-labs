@@ -70,3 +70,4 @@ Right after the handshake, packet 238 is `GET / HTTP/1.1` with `Host : neverssl.
 My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The IPv6 connection completed and was used. The IPv4 SYN at 235 got no reply in my capture. At 282 the server did answer with a SYN-ACK (287), but my laptop never sent the final ACK, so the server repeated the SYN-ACK, so the server repeated the SYN-ACK (314, 319). This is the normal "try both, keep the faster one" behavior, not an attack. The same pattern, with many handshakes that never finish, could point to a port scan.
 
 #### How this applies in a SOC
+- DNS : malware often contacts 
