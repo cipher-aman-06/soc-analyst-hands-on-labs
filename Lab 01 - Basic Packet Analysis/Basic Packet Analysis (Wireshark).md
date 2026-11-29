@@ -6,6 +6,7 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 
 ## Environment
 
-| Item    | Detail |
-| ------- | ------ |
-| Machine |        |
+| Item         | Detail                                  |
+| ------------ | --------------------------------------- |
+| Machine      | Laptop (Dell Vostro, Ryzen 3, 24GB RAM) |
+| Capture tool | Wireshark (version : )                  |
