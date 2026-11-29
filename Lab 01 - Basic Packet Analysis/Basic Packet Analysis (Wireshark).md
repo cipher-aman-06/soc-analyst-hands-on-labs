@@ -15,3 +15,5 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 | Interface captured | Wi-Fi                                                                        |
 | Test site          | `neverssl.com` (a site that servers plain HTTP on purpose, safe for testing) |
 
+## What I captured
+- File : lab01_basic_capture.pcapng (322 packets, about 27 seconds)
