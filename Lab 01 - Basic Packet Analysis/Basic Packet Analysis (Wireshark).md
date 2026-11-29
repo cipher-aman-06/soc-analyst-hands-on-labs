@@ -75,4 +75,5 @@ My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The I
 - HTTP vs HTTPS : plain HTTP exposes the request and any credentials. For HTTPS I can still see the destination IP, port, and server name, so I investigate those and the traffic volume.
 - IPs and ports : SOC alerts report source IP, destination IP, and destination port. This lab practiced reading them quickly.
 
-## 
+## What I learned
+- A web connection follows a fixed order : DNS lookup, then TCP handshake, then HTTP (readable) or HTTP
