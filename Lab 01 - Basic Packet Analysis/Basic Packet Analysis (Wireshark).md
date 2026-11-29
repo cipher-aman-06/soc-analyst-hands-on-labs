@@ -30,13 +30,13 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 
 ## Screenshots
 ![[01-dns-query.png]]
-1. DNS query (packet #230). My laptop (`10.221.170.186`, source port 65384) asks the DNS server (`10.221.170.51`, destination port 53) for the IPv4 address of `neverssl.com`.
+1. *DNS query (packet #230). My laptop (`10.221.170.186`, source port 65384) asks the DNS server (`10.221.170.51`, destination port 53) for the IPv4 address of `neverssl.com`.*
 ![[02-dns-response.png]]
-2. DNS response (packet #232). The DNS server answers with `34.223.124.45`, the address of `neverssl.com`. Wireshark links it back to the request in packet #230.
+2. *DNS response (packet #232). The DNS server answers with `34.223.124.45`, the address of `neverssl.com`. Wireshark links it back to the request in packet #230.*
 ![[03-tcp-handshake-http.png]]
-3. TCP three-way handshake to port 80 (packets #234, #236, #237). My laptop sends SYN, the server replies SYN-ACK, and my laptop confirms with ACK. Packet #235 is the parallel IPv4 attempt, which got no reply.
+3. *TCP three-way handshake to port 80 (packets #234, #236, #237). My laptop sends SYN, the server replies SYN-ACK, and my laptop confirms with ACK. Packet #235 is the parallel IPv4 attempt, which got no reply.*
 ![[04-http-get.png]]
-4. HTTP GET request (packet #238). The plain-text request shows `Host: neverssl.com` and `User-Agent: curl`. HTTP is readable because it is not encrypted.
+4. *HTTP GET request (packet #238). The plain-text request shows `Host: neverssl.com` and `User-Agent: curl`. HTTP is readable because it is not encrypted.*
 ![[05-tls-client-hello.png]]
 5. *TLS Client Hello over HTTPS (packet #285). The server name `neverssl.com` is visible in the `server_name` extension, even though the rest of the HTTPS session is encrypted.*
 ![[06-ip-and-ports.png]]
