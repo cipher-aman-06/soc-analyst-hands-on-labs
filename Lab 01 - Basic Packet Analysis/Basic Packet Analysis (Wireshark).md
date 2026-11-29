@@ -30,9 +30,9 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 
 ## Screenshots
 ![[01-dns-query.png]]
-
+1. DNS query (packet #230). My laptop (`10.221.170.186`, source port 65384) asks the DNS server (`10.221.170.51`, destination port 53) for the IPv4 address of `neverssl.com`.
 ![[02-dns-response.png]]
-
+2. 
 ![[03-tcp-handshake-http.png]]
 
 ![[04-http-get.png]]
