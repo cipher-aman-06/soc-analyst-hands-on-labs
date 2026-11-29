@@ -67,4 +67,4 @@ Right after the handshake, packet 238 is `GET / HTTP/1.1` with `Host : neverssl.
 | Source ports            | Random high numbers (e.g. 63673, 63675)                                              |
 | Destination ports       | 53 (DNS), 80 (HTTP), 443 (HTTPS)                                                     |
 #### Interesting finding : IPv4 and IPv6 at the same time.
-My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The IPv6 connection completed and was used. The IPv4 SYN at 235 got no reply in my capture. At 282 the server did answer with a SYN-ACK (287), but my laptop never sent the final ACK, so the server repeated 
+My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The IPv6 connection completed and was used. The IPv4 SYN at 235 got no reply in my capture. At 282 the server did answer with a SYN-ACK (287), but my laptop never sent the final ACK, so the server repeated the SYN-ACK, so the server repeated the SYN-ACK (314, 319). This is the normal "try both "
