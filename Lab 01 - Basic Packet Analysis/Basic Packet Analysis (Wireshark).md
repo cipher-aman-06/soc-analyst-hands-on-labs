@@ -43,4 +43,7 @@ Before connecting, my laptop had to find the IP address of neverssl.com
 #### What I noticed :
 - DNS runs over UDP, destination port 53, to my network's DNS server (`10.221.170.51`)
 - The source port (65384) is random. My laptop picks a new one for each request, and the reply comes back to the same port.
-- 
+- The query and the response have source and destination swapped.
+- The answer IP from DNS is the same address my laptop then connected to.
+
+## TCP Observation
