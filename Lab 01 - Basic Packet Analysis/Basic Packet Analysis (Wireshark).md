@@ -42,4 +42,5 @@ Before connecting, my laptop had to find the IP address of neverssl.com
 | 231/233 | Query/response  (AAAA record) | The IPv6 lookup, answered with <br>`2600:1f13:37c:1400:ba21:7165:5fc7:736e`             |
 #### What I noticed :
 - DNS runs over UDP, destination port 53, to my network's DNS server (`10.221.170.51`)
-- The source port
+- The source port (65384) is random. My laptop picks a new one for each request, and the reply comes back to the same port.
+- 
