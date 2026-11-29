@@ -57,4 +57,5 @@ Three-way handshake (HTTP, port 80)
 Right after the handshake, packet 238 is `GET / HTTP/1.1` with `Host : neverssl.com` and `User-Agent : curl`. It is readable plain text, and the server's HTTP/1.1 200 OK answer is packet 242.
 #### HTTPS (port 443)
 - Packets 281 (SYN), 283 (SYN-ACK), 284 (ACK) are the same handshake, but to destination port 443.
-- Packet 285 is the TLS Client Hello. The server name nevers
+- Packet 285 is the TLS Client Hello. The server name neverssl.com is visible in it, but HTTPS content after the handshake is encrypted, unlike the readable HTTP request.
+- 
