@@ -58,4 +58,8 @@ Right after the handshake, packet 238 is `GET / HTTP/1.1` with `Host : neverssl.
 #### HTTPS (port 443)
 - Packets 281 (SYN), 283 (SYN-ACK), 284 (ACK) are the same handshake, but to destination port 443.
 - Packet 285 is the TLS Client Hello. The server name neverssl.com is visible in it, but HTTPS content after the handshake is encrypted, unlike the readable HTTP request.
-- 
+#### Addresses and ports summary
+
+| Field              | Value               |
+| ------------------ | ------------------- |
+| Source IP (laptop) | 10.221.170.186 (IP) |
