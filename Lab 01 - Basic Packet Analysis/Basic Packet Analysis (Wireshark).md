@@ -63,6 +63,6 @@ Right after the handshake, packet 238 is `GET / HTTP/1.1` with `Host : neverssl.
 | Field                   | Value                                                                                |
 | ----------------------- | ------------------------------------------------------------------------------------ |
 | Source IP   (laptop)    | `10.221.170.186` (IPv4, private) /  `2409:40d0:3106:dd34:1523:48f4:f112:d3f0` (IPv6) |
-| Destination IP (server) | 34.223.124.45 (IPv4) / 2600:1f13:37c:1400:ba21:7165:5fc7:736e (IPv6)                 |
+| Destination IP (server) | `34.223.124.45` (IPv4) / `2600:1f13:37c:1400:ba21:7165:5fc7:736e` (IPv6)             |
 | Source ports            | Random high numbers (e.g. 63673, 63675)                                              |
-| Destination ports       | 53 (DNS), 80 ()                                                                      |
+| Destination ports       | 53 (DNS), 80 (HTTP), 443 (HTTPS)                                                     |
