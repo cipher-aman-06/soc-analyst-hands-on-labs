@@ -67,4 +67,4 @@ Right after the handshake, packet 238 is `GET / HTTP/1.1` with `Host : neverssl.
 | Source ports            | Random high numbers (e.g. 63673, 63675)                                              |
 | Destination ports       | 53 (DNS), 80 (HTTP), 443 (HTTPS)                                                     |
 #### Interesting finding : IPv4 and IPv6 at the same time.
-My laptop sent SYNs over both IPv6 ()
+My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The IPv6 connection completed and was used. The IPv4 
