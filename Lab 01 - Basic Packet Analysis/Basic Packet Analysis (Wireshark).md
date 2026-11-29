@@ -80,4 +80,3 @@ My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The I
 - Source ports are random and temporary, while destination ports identify the service (53, 80, 443).
 - One capture contains a lot of unrelated traffic, so display filters are essential for finding what matters.
 - Unusual-looking packets are not always malicious.  The unanswered IPv4 SYN was normal behavior, and I confirmed it by checking the surrounding packets before judging it.
-- Next, I want to practice the same analysis on logs in a SIEM.
