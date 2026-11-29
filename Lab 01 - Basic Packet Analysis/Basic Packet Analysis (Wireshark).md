@@ -6,8 +6,10 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 
 ## Environment
 
-| Item              | Detail                                  |
-| ----------------- | --------------------------------------- |
-| Machine           | Laptop (Dell Vostro, Ryzen 3, 24GB RAM) |
-| Capture tool      | Wireshark (version :  4.6.10)           |
-| Traffic generator | `curl`                                  |
+| Item               | Detail                                             |
+| ------------------ | -------------------------------------------------- |
+| Machine            | Laptop (Dell Vostro, Ryzen 3, 24GB RAM)            |
+| Capture tool       | Wireshark (version :  4.6.10)                      |
+| Traffic generator  | `curl` (HTTP and HTTPS requests to `neverssl.com`) |
+| Interface captured | Wi-Fi                                              |
+|                    |                                                    |
