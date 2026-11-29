@@ -19,7 +19,7 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 - Actions performed during capture :
 	1. curl http://neverssl.com (plain HTTP, port 80)
 	2. curl https://neverssl.com (HTTPS, port 443)
-- Note : the raw capture also contain unrelated background traffic from my laptop (other DNS lookups and reverse lookups). I used display filters to isolate only the `neverssl.com` traffic, below. The raw file is not published because it contains personal network details.
+- Note : the raw capture also contains unrelated background traffic from my laptop (other DNS lookups and reverse lookups). I used display filters to isolate only the `neverssl.com` traffic, below. The raw file is not published because it contains personal network details.
 #### Filters used
 
 | Purpose                          | Filter                                     |
@@ -81,7 +81,7 @@ Right after the handshake, packet 238 is `GET / HTTP/1.1` with `Host : neverssl.
 My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The IPv6 connection completed and was used. The IPv4 SYN at 235 got no reply in my capture. At 282 the server did answer with a SYN-ACK (287), but my laptop never sent the final ACK, so the server repeated the SYN-ACK, so the server repeated the SYN-ACK (314, 319). This is the normal "try both, keep the faster one" behavior, not an attack. The same pattern, with many handshakes that never finish, could point to a port scan.
 
 #### How this applies in a SOC
-- DNS : malware often contacts strange or random-looking domains. knowing a normal query and response helps me spot those in DNS logs.
+- DNS : malware often contacts strange or random-looking domains. Knowing a normal query and response helps me spot those in DNS logs.
 - Handshake : a normal handshake is SYN, SYN-ACK, ACK. Many SYNs without completion from one IP is a pattern worth checking for scanning.
 - HTTP vs HTTPS : plain HTTP exposes the request and any credentials. For HTTPS I can still see the destination IP, port, and server name, so I investigate those and the traffic volume.
 - IPs and ports : SOC alerts report source IP, destination IP, and destination port. This lab practiced reading them quickly.
