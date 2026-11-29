@@ -47,3 +47,8 @@ Before connecting, my laptop had to find the IP address of neverssl.com
 - The answer IP from DNS is the same address my laptop then connected to.
 
 ## TCP Observation
+Three-way handshake (HTTP, port 80)
+
+| Packet | Flag | Meaning   |
+| ------ | ---- | --------- |
+| 234    | SYN  | Laptop () |
