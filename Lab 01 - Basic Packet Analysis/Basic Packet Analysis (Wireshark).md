@@ -1,4 +1,11 @@
 
 ---
 ## Objective
-Capture my own network traffic with Wireshark and identify the building blocks of a normal web connection : DNS query and response, the TCP three-way handshake, HTTP vs HTTPS traffic, and the source/destination IPs and ports. The goal is to learn what "normal" looks like, so I can spot abnormal traffic later as a SOC analyst.
+Capture my own network traffic with Wireshark and identify the building blocks of a normal web connection : DNS query and response, the TCP three-way handshake, HTTP vs HTTPS traffic, and the source/destination IPs and ports. 
+The goal is to learn what "normal" looks like, so I can spot abnormal traffic later as a SOC analyst.
+
+## Environment
+
+| Item    | Detail |
+| ------- | ------ |
+| Machine |        |
