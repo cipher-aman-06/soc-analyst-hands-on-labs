@@ -60,6 +60,7 @@ Right after the handshake, packet 238 is `GET / HTTP/1.1` with `Host : neverssl.
 - Packet 285 is the TLS Client Hello. The server name neverssl.com is visible in it, but HTTPS content after the handshake is encrypted, unlike the readable HTTP request.
 #### Addresses and ports summary
 
-| Field              | Value               |
-| ------------------ | ------------------- |
-| Source IP (laptop) | 10.221.170.186 (IP) |
+| Field                   | Value                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| Source IP (laptop)      | `10.221.170.186` (IPv4, private) /  `2409:40d0:3106:dd34:1523:48f4:f112:d3f0` (IPv6) |
+| Destination IP (server) |                                                                                      |
