@@ -24,7 +24,7 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 
 | Purpose                          | Filter                                     |
 | -------------------------------- | ------------------------------------------ |
-| DNS for the test site            | dns.query.name == "neverssl.com"           |
+| DNS for the test site            | dns.qry.name == "neverssl.com"             |
 | HTTP handshake and request       | frame.number >= 234 && frame.number <= 238 |
 | HTTPS handshake and Client Hello | frame.number >= 281 && frame.number <= 285 |
 | All SYN packets                  | tcp.flags.syn == 1                         |
