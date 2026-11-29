@@ -38,9 +38,9 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 ![[04-http-get.png]]
 4. HTTP GET request (packet #238). The plain-text request shows `Host: neverssl.com` and `User-Agent: curl`. HTTP is readable because it is not encrypted.
 ![[05-tls-client-hello.png]]
-5. TLS Client Hello over HTTPS (packet #285). The server name `neverssl.com` is visible in the `server_name` extension, even though the rest of the HTTPS session is encrypted.
+5. *TLS Client Hello over HTTPS (packet #285). The server name `neverssl.com` is visible in the `server_name` extension, even though the rest of the HTTPS session is encrypted.*
 ![[06-ip-and-ports.png]]
-6. Source and destination IPs and ports (packet #234). Source port 63673 is random, and destination port 80 identifies HTTP. The laptop's IPv6 address and the server's IPv6 address are shown above the ports.
+6. *Source and destination IPs and ports (packet #234). Source port 63673 is random, and destination port 80 identifies HTTP. The laptop's IPv6 address and the server's IPv6 address are shown above the ports.*
 ## DNS Observation
 Before connecting, my laptop had to find the IP address of neverssl.com
 
