@@ -78,4 +78,5 @@ My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The I
 ## What I learned
 - A web connection follows a fixed order : DNS lookup, then TCP handshake, then HTTP (readable) or HTTPS (encrypted).
 - Source ports are random and temporary, while destination ports identify the service (53, 80, 443).
-- 
+- One capture contains a lot of unrelated traffic, so display filters are essential for finding what matters.
+- Unusual-looking packets are not always malicious
