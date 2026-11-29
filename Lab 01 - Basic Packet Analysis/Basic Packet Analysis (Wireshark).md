@@ -56,3 +56,4 @@ Three-way handshake (HTTP, port 80)
 | 237    | ACK     | Laptop confirms, connection open                                                                                                     |
 Right after the handshake, packet 238 is GET / HTTP/1.1 with Host : neverssl.com and User-Agent : curl. It is readable plain text, and the server's HTTP/1.1 200 OK answer is packet 242.
 #### HTTPS (port 443)
+- Packets 281 (SYN), 283 (SYN-ACK)
