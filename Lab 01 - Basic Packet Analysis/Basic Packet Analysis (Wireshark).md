@@ -29,4 +29,8 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 | HTTPS handshake and Client Hello | frame.number >= 281 && frame.number <= 285 |
 | All SYN packets                  | tcp.flags.syn == 1                         |
 
-#### Screenshots
+## Screenshots
+
+
+## DNS Observation
+Before 
