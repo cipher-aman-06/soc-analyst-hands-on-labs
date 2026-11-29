@@ -74,3 +74,5 @@ My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The I
 - Handshake : a normal handshake is SYN, SYN-ACK, ACK. Many SYNs without completion from one IP is a pattern worth checking for scanning.
 - HTTP vs HTTPS : plain HTTP exposes the request and any credentials. For HTTPS I can still see the destination IP, port, and server name, so I investigate those and the traffic volume.
 - IPs and ports : SOC alerts report source IP, destination IP, and destination port. This lab practiced reading them quickly.
+
+## 
