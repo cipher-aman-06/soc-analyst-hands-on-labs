@@ -42,7 +42,6 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 
 ![[06-ip-and-ports.png]]
 
-
 ## DNS Observation
 Before connecting, my laptop had to find the IP address of neverssl.com
 
@@ -56,7 +55,6 @@ Before connecting, my laptop had to find the IP address of neverssl.com
 - The source port (65384) is random. My laptop picks a new one for each request, and the reply comes back to the same port.
 - The query and the response have source and destination swapped.
 - The answer IP from DNS is the same address my laptop then connected to.
-
 ## TCP Observation
 Three-way handshake (HTTP, port 80)
 
@@ -79,13 +77,11 @@ Right after the handshake, packet 238 is `GET / HTTP/1.1` with `Host : neverssl.
 | Destination ports       | 53 (DNS), 80 (HTTP), 443 (HTTPS)                                                     |
 #### Interesting finding : IPv4 and IPv6 at the same time.
 My laptop sent SYNs over both IPv6 (234, 281) and IPv4 (235, 282) at once. The IPv6 connection completed and was used. The IPv4 SYN at 235 got no reply in my capture. At 282 the server did answer with a SYN-ACK (287), but my laptop never sent the final ACK, so the server repeated the SYN-ACK(314, 319). This is the normal "try both, keep the faster one" behavior, not an attack. The same pattern, with many handshakes that never finish, could point to a port scan.
-
 #### How this applies in a SOC
 - DNS : malware often contacts strange or random-looking domains. Knowing a normal query and response helps me spot those in DNS logs.
 - Handshake : a normal handshake is SYN, SYN-ACK, ACK. Many SYNs without completion from one IP is a pattern worth checking for scanning.
 - HTTP vs HTTPS : plain HTTP exposes the request and any credentials. For HTTPS I can still see the destination IP, port, and server name, so I investigate those and the traffic volume.
 - IPs and ports : SOC alerts report source IP, destination IP, and destination port. This lab practiced reading them quickly.
-
 ## What I learned
 - A web connection follows a fixed order : DNS lookup, then TCP handshake, then HTTP (readable) or HTTPS (encrypted).
 - Source ports are random and temporary, while destination ports identify the service (53, 80, 443).
