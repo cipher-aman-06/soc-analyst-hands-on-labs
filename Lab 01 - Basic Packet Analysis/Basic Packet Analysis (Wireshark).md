@@ -38,4 +38,4 @@ Before connecting, my laptop had to find the IP address of neverssl.com
 | Packet | Direction        | Detail                                                                                  |
 | ------ | ---------------- | --------------------------------------------------------------------------------------- |
 | 230    | Query (A record) | `10.221.170.186:65384` → `10.221.170.51:53` asks for the IPv4 address of `neverssl.com` |
-| 232    | Response         |                                                                                         |
+| 232    | Response         | 10.221.170.51:                                                                          |
