@@ -32,7 +32,7 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 ## Screenshots
 ![[01-dns-query.png.png]]
 
-
+	
 
 
 
