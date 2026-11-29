@@ -39,4 +39,6 @@ Before connecting, my laptop had to find the IP address of neverssl.com
 | ------- | ----------------------------- | --------------------------------------------------------------------------------------- |
 | 230     | Query (A record)              | `10.221.170.186:65384` → `10.221.170.51:53` asks for the IPv4 address of `neverssl.com` |
 | 232     | Response                      | `10.221.170.51:53` → `10.221.170.186:65384` answers `34.223.124.45`                     |
-| 231/233 | Query/response  (AAAA record) | The IPv6                                                                                |
+| 231/233 | Query/response  (AAAA record) | The IPv6 lookup, answered with <br>`2600:1f13:37c:1400:ba21:7165:5fc7:736e`             |
+#### What I noticed :
+- 
