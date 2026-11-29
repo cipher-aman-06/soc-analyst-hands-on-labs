@@ -20,4 +20,4 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 - Actions performed during capture :
 	1. curl http://neverssl.com (plain HTTP, port 80)
 	2. curl https://neverssl.com (HTTPS, port 443)
-- 
+- Note : 
