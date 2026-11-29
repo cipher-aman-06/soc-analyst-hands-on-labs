@@ -22,8 +22,9 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 - Note : the raw capture also contain unrelated background traffic from my laptop (other DNS lookups and reverse lookups). I used display filters to isolate only the `neverssl.com` traffic, below. The raw file is not published because it contains personal network details.
 #### Filters used
 
-| Purpose                    | Filter                                     |
-| -------------------------- | ------------------------------------------ |
-| DNS for the test site      | dns.query.name == "neverssl.com"           |
-| HTTP handshake and request | frame.number >= 234 && frame.number <= 238 |
-|                            |                                            |
+| Purpose                          | Filter                                     |
+| -------------------------------- | ------------------------------------------ |
+| DNS for the test site            | dns.query.name == "neverssl.com"           |
+| HTTP handshake and request       | frame.number >= 234 && frame.number <= 238 |
+| HTTPS handshake and Client Hello | frame.number >= 281 && frame.number <= 285 |
+| All SYN packets                  | tcp.flags                                  |
