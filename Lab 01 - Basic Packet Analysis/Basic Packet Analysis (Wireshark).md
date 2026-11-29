@@ -49,6 +49,6 @@ Before connecting, my laptop had to find the IP address of neverssl.com
 ## TCP Observation
 Three-way handshake (HTTP, port 80)
 
-| Packet | Flag | Meaning   |
-| ------ | ---- | --------- |
-| 234    | SYN  | Laptop () |
+| Packet | Flag | Meaning                                          |
+| ------ | ---- | ------------------------------------------------ |
+| 234    | SYN  | Laptop (2409:40d0:3106:dd34:1523:48f4:f112:d3f0) |
