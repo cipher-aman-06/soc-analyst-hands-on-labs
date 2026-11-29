@@ -1,15 +1,17 @@
 
 ---
 ## Objective
+
 Capture my own network traffic with Wireshark and identify the building blocks of a normal web connection : DNS query and response, the TCP three-way handshake, HTTP vs HTTPS traffic, and the source/destination IPs and ports. 
 The goal is to learn what "normal" looks like, so I can spot abnormal traffic later as a SOC analyst.
 
 ## Environment
 
-| Item               | Detail                                             |
-| ------------------ | -------------------------------------------------- |
-| Machine            | Laptop (Dell Vostro, Ryzen 3, 24GB RAM)            |
-| Capture tool       | Wireshark (version :  4.6.10)                      |
-| Traffic generator  | `curl` (HTTP and HTTPS requests to `neverssl.com`) |
-| Interface captured | Wi-Fi                                              |
-|                    |                                                    |
+| Item               | Detail                                                                       |
+| ------------------ | ---------------------------------------------------------------------------- |
+| Machine            | Laptop (Dell Vostro, Ryzen 3, 24GB RAM)                                      |
+| Capture tool       | Wireshark (version :  4.6.10)                                                |
+| Traffic generator  | `curl` (HTTP and HTTPS requests to `neverssl.com`)                           |
+| Interface captured | Wi-Fi                                                                        |
+| Test site          | `neverssl.com` (a site that servers plain HTTP on purpose, safe for testing) |
+
