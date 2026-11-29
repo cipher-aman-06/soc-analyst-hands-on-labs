@@ -18,4 +18,6 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 ## What I captured
 - File : lab01_basic_capture.pcapng (322 packets, about 27 seconds)
 - Actions performed during capture :
-	1. curl http://neverssl.com (plain HTTP, port )
+	1. curl http://neverssl.com (plain HTTP, port 80)
+	2. curl https://neverssl.com (HTTPS, port 443)
+- 
