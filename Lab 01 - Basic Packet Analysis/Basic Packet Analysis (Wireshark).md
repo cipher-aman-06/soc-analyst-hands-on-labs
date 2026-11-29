@@ -34,6 +34,13 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 
 ![[02-dns-response.png]]
 
+![[03-tcp-handshake-http.png]]
+
+![[04-http-get.png]]
+
+![[05-tls-client-hello.png]]
+
+![[06-ip-and-ports.png]]
 
 
 ## DNS Observation
