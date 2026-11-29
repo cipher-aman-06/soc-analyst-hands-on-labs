@@ -30,6 +30,10 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 | All SYN packets                  | tcp.flags.syn == 1                         |
 
 ## Screenshots
+![[01-dns-query.png]]
+
+![[02-dns-response.png]]
+
 
 
 ## DNS Observation
