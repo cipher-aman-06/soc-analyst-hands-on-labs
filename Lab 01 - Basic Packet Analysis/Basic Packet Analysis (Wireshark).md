@@ -33,6 +33,7 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 ![[01-dns-query.png.png]]
 
 
+
 ## DNS Observation
 Before connecting, my laptop had to find the IP address of neverssl.com
 
