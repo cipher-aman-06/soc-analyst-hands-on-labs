@@ -34,3 +34,8 @@ The goal is to learn what "normal" looks like, so I can spot abnormal traffic la
 
 ## DNS Observation
 Before connecting, my laptop had to find the IP address of neverssl.com
+
+| Packet | Direction        | Detail      |
+| ------ | ---------------- | ----------- |
+| 230    | Query (A record) | 10.221.170. |
+|        |                  |             |
