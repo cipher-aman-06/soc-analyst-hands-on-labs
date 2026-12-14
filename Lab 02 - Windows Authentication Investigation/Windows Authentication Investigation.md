@@ -21,3 +21,8 @@ Some events are not recorded by default, so I enabled them first :
 | 4720 / 4726 (user created / deleted)  | Audit User Account Management                   | `auditpol`(already on by default)                                      |
 | 4624 / 4625 (logon success / failure) | Audit Logon                                     | `auditpol`(already on by default)                                      |
  [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
+## Action performed
+
+| Action | Command / S |     |
+| ------ | ----------- | --- |
+|        |             |     |
