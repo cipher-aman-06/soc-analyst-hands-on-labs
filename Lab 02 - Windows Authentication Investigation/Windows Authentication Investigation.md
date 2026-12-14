@@ -23,10 +23,11 @@ Some events are not recorded by default, so I enabled them first :
  [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
 ## Action performed
 
-| S. No. | Action                               | Command / Steps                                       |
-| ------ | ------------------------------------ | ----------------------------------------------------- |
-| 1.     | Create user `labuser`                | `net user labuser <password> /add`                    |
-| 2.     | Successful login as `labuser`        | Signed in at the login screen                         |
-| 3.     | Failed logins (wrong   password x 5) | Locked screen, typed wrong password                   |
-| 4.     | Run Powershell                       | powershell.exe -NoProfile -Command "whoami; hostname" |
-| 5.     | Stop/Start a service                 | Stop-Service Spooler / Star                           |
+| S. No. | Action                               | Command / Steps                                         |
+| ------ | ------------------------------------ | ------------------------------------------------------- |
+| 1.     | Create user `labuser`                | `net user labuser <password> /add`                      |
+| 2.     | Successful login as `labuser`        | Signed in at the login screen                           |
+| 3.     | Failed logins (wrong   password x 5) | Locked screen, typed wrong password                     |
+| 4.     | Run Powershell                       | `powershell.exe -NoProfile -Command "whoami; hostname"` |
+| 5.     | Stop/Start a service                 | `Stop-Service Spooler / Start-Service Spooler`          |
+| 6.     |                                      |                                                         |
