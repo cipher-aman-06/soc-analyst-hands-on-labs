@@ -12,4 +12,8 @@ Generate common Windows activity in a test VM (logins, failed logins, new user, 
 | Accounts       | `bruce wayne` (administrator), `labuser` (standard test user) |
 | Tool used      | Event Viewer (`eventvwr.msc`), PowerShell `Get-WinEvent`      |
 ## Setup : Logging I turned on
-Some events
+Some events are not recorded by default, so I enabled them first :
+
+| Event                      | Setting enabled | How |
+| -------------------------- | --------------- | --- |
+| 4688 <br>(process created) |                 |     |
