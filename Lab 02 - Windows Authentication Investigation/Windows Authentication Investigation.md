@@ -21,7 +21,7 @@ Some events are not recorded by default, so I enabled them first :
 | 4720 / 4726 (user created / deleted)  | Audit User Account Management                   | `auditpol`(already on by default)                                      |
 | 4624 / 4625 (logon success / failure) | Audit Logon                                     | `auditpol`(already on by default)                                      |
  [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
-## Action performed
+## Action Performed
 
 | S. No. | Action                               | Command / Steps                                         |
 | ------ | ------------------------------------ | ------------------------------------------------------- |
@@ -32,4 +32,5 @@ Some events are not recorded by default, so I enabled them first :
 | 5.     | Stop/Start a service                 | `Stop-Service Spooler / Start-Service Spooler`          |
 | 6.     | Create scheduled task                | `schtasks /create /tn "LabTask" ...`                    |
 | 7.     | Create and delete a user             | `net user deleteme ... /add` then `/delete`             |
-| 8.     | Open Event Viewer and search         | Windows Logs → Securi                                   |
+| 8.     | Open Event Viewer and search         | Windows Logs → Security → Filter Current Log            |
+## Event Found
