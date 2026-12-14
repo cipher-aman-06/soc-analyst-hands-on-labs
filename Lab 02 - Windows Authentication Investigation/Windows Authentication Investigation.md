@@ -23,6 +23,6 @@ Some events are not recorded by default, so I enabled them first :
  [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
 ## Action performed
 
-| Action | Command / S |     |
-| ------ | ----------- | --- |
-|        |             |     |
+| Action | Command / Steps |
+| ------ | --------------- |
+|        |                 |
