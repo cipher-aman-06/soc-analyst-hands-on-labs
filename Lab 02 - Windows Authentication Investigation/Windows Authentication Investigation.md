@@ -2,3 +2,8 @@
 ---
 ## Objective
 Generate common Windows activity in a test VM (logins, failed logins, new user, PowerShell, service change, scheduled task) and find the matching events in Windows Event Viewer by Event ID: 4624, 4625, 4688, 4698, 4720. The goal is to learn what each action looks like in the logs, so I can recognise suspicious activity as a SOC analyst.
+## Environment
+
+| Item         | Details |
+| ------------ | ------- |
+| Host Machine | Laptop  |
