@@ -34,3 +34,7 @@ Some events are not recorded by default, so I enabled them first :
 | 7.     | Create and delete a user             | `net user deleteme ... /add` then `/delete`             |
 | 8.     | Open Event Viewer and search         | Windows Logs → Security → Filter Current Log            |
 ## Event Found
+
+| Event ID | Log      | What it means | Key fields I read | Time |
+| -------- | -------- | ------------- | ----------------- | ---- |
+| 4720     | Security | A use         |                   |      |
