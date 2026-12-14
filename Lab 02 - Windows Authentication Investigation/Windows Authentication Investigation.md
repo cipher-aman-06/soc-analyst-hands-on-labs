@@ -14,9 +14,9 @@ Generate common Windows activity in a test VM (logins, failed logins, new user, 
 ## Setup : Logging I turned on
 Some events are not recorded by default, so I enabled them first :
 
-| Event                                 | Setting enabled                                    | How                                                                    |
-| ------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------- |
-| 4688 <br>(process created)            | Audit Process Creation +<br>command line in events | `auditpol` + registry value<br>`ProcessCreationIncludeCmdLine_Enabled` |
-| 4698<br>(scheduled task created)      | Audit Other Object Access Events                   | `auditpol`                                                             |
-| 4720 / 4726 (user created / deleted)  | Audit User Account Management                      | `auditpol`(already on by default)                                      |
-| 4624 / 4625 (logon success / failure) | Audit Lo                                           |                                                                        |
+| Event                                 | Setting enabled                                 | How                                                                    |
+| ------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------- |
+| 4688 (process created)                | Audit Process Creation + command line in events | `auditpol` + registry value<br>`ProcessCreationIncludeCmdLine_Enabled` |
+| 4698 (scheduled task created)         | Audit Other Object Access Events                | `auditpol`                                                             |
+| 4720 / 4726 (user created / deleted)  | Audit User Account Management                   | `auditpol`(already on by default)                                      |
+| 4624 / 4625 (logon success / failure) | Audit Logon                                     | `auditpol`(already on by default)                                      |
