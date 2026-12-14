@@ -35,6 +35,6 @@ Some events are not recorded by default, so I enabled them first :
 | 8.     | Open Event Viewer and search         | Windows Logs → Security → Filter Current Log            |
 ## Event Found
 
-| Event ID | Log      | What it means | Key fields I read | Time |
-| -------- | -------- | ------------- | ----------------- | ---- |
-| 4720     | Security | A use         |                   |      |
+| Event ID | Log      | What it means              | Key fields I read                                        | Time |
+| -------- | -------- | -------------------------- | -------------------------------------------------------- | ---- |
+| 4720     | Security | A user account was created | New Account name : `labuser`; Subject (who created it):  |      |
