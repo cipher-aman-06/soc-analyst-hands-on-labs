@@ -14,6 +14,6 @@ Generate common Windows activity in a test VM (logins, failed logins, new user, 
 ## Setup : Logging I turned on
 Some events are not recorded by default, so I enabled them first :
 
-| Event                      | Setting enabled | How |
-| -------------------------- | --------------- | --- |
-| 4688 <br>(process created) |                 |     |
+| Event                      | Setting enabled                                    | How                                                        |
+| -------------------------- | -------------------------------------------------- | ---------------------------------------------------------- |
+| 4688 <br>(process created) | Audit Process Creation +<br>command line in events | `auditpol` + registry value<br>ProcessCreationIncludeCmdLi |
