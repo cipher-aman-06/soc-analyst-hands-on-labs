@@ -18,4 +18,5 @@ Some events are not recorded by default, so I enabled them first :
 | ------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------- |
 | 4688 <br>(process created)            | Audit Process Creation +<br>command line in events | `auditpol` + registry value<br>`ProcessCreationIncludeCmdLine_Enabled` |
 | 4698<br>(scheduled task created)      | Audit Other Object Access Events                   | `auditpol`                                                             |
-| 4720 / 4726 (user created / deleted ) | Audit User Account                                 |                                                                        |
+| 4720 / 4726 (user created / deleted)  | Audit User Account Management                      | `auditpol`(already on by default)                                      |
+| 4624 / 4625 (logon success / failure) | Audit Lo                                           |                                                                        |
