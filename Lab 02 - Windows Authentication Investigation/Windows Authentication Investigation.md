@@ -10,4 +10,4 @@ Generate common Windows activity in a test VM (logins, failed logins, new user, 
 | Vistualization | VirtualBox                                                |
 | Guest OS       | Windows 11 Home Version 26H2                              |
 | Accounts       | bruce wayne (administrator), labuser (standard test user) |
-|                |                                                           |
+| Tool used      | Event Viewer (`eventvwr.msc`), PowerShell Get-WinEvent    |
