@@ -39,4 +39,4 @@ Some events are not recorded by default, so I enabled them first :
 | -------- | -------- | -------------------------- | ------------------------------------------------------------------- | ---- |
 | 4720     | Security | A user account was created | New Account name : `labuser`; Subject (who created it): bruce wayne |      |
 | 4624     | Security | Successful logon           | Account : `labuser`; Logon Type : 2; Logon ID : [ID]                |      |
-|          |          |                            |                                                                     |      |
+| 4625     | Security | Failed                     |                                                                     |      |
