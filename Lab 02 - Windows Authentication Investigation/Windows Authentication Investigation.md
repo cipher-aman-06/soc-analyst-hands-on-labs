@@ -8,5 +8,5 @@ Generate common Windows activity in a test VM (logins, failed logins, new user, 
 | -------------- | --------------------------------------- |
 | Host Machine   | Laptop (Dell Vostro, Ryzen 3, 24GB RAM) |
 | Vistualization | VirtualBox                              |
-| Guest OS       | Windows 11                              |
+| Guest OS       | Windows 11 Version 26H2                 |
 |                |                                         |
