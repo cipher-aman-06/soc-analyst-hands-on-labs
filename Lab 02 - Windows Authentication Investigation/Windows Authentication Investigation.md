@@ -30,4 +30,5 @@ Some events are not recorded by default, so I enabled them first :
 | 3.     | Failed logins (wrong   password x 5) | Locked screen, typed wrong password                     |
 | 4.     | Run Powershell                       | `powershell.exe -NoProfile -Command "whoami; hostname"` |
 | 5.     | Stop/Start a service                 | `Stop-Service Spooler / Start-Service Spooler`          |
-| 6.     |                                      |                                                         |
+| 6.     | Create scheduled task                | `schtasks /create /tn "LabTask" ...`                    |
+| 7.     | Create and delete a user             | `net user de`                                           |
