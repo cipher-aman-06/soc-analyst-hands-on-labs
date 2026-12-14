@@ -23,6 +23,8 @@ Some events are not recorded by default, so I enabled them first :
  [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
 ## Action performed
 
-| S. No. | Action                | Command / Steps                  |
-| ------ | --------------------- | -------------------------------- |
-| 1      | Create user `labuser` | net user labuser <password> /add |
+| S. No. | Action                        | Command / Steps                    |
+| ------ | ----------------------------- | ---------------------------------- |
+| 1      | Create user `labuser`         | `net user labuser <password> /add` |
+| 2      | Successful login as `labuser` | Signed in at the login screen      |
+| 3.     |                               |                                    |
