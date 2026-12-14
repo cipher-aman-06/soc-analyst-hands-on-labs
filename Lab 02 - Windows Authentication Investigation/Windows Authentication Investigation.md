@@ -38,4 +38,5 @@ Some events are not recorded by default, so I enabled them first :
 | Event ID | Log      | What it means              | Key fields I read                                                   | Time |
 | -------- | -------- | -------------------------- | ------------------------------------------------------------------- | ---- |
 | 4720     | Security | A user account was created | New Account name : `labuser`; Subject (who created it): bruce wayne |      |
-| 4624     | Security | Successful logon           | Account : `labuser`                                                 |      |
+| 4624     | Security | Successful logon           | Account : `labuser`; Logon Type : 2; Logon ID : [ID]                |      |
+|          |          |                            |                                                                     |      |
