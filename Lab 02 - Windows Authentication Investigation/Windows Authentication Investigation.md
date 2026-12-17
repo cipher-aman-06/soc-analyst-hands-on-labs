@@ -79,4 +79,3 @@ Some events are not recorded by default, so I enabled them first:
 - [What Logon Type means and one example]
 - [What Status/Sub Status tells you in a 4625]
 - [Why some events needed settings enabled first]
-- Next: practise the same analysis in a SIEM.
