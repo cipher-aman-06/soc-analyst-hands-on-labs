@@ -49,7 +49,7 @@ Some events are not recorded by default, so I enabled them first:
 ## Events found
 | Event ID     | Log      | What it means                         | Key fields I read                                                   | Time |
 | ------------ | -------- | ------------------------------------- | ------------------------------------------------------------------- | ---- |
-| 4720         | Security | A user account was created            | New Account name: `labuser`; Subject (who created it): [admin]      | [ ]  |
+| 4720         | Security | A user account was created            | New Account name: `labuser`; Subject (who created it): bruce wayne  | [ ]  |
 | 4624         | Security | Successful logon                      | Account: `labuser`; Logon Type: [2]; Logon ID: [ ]                  | [ ]  |
 | 4625         | Security | Failed logon                          | Account: `labuser`; Logon Type: [ ]; Status / Sub Status: [ ]       | [ ]  |
 | 4688         | Security | A new process was created             | New Process Name: `powershell.exe`; Command Line: [ ]; Creator: [ ] | [ ]  |
@@ -58,7 +58,7 @@ Some events are not recorded by default, so I enabled them first:
 | 7036 (bonus) | System   | Service entered stopped/running state | Service: Print Spooler                                              | [ ]  |
 
 ## Screenshots
-> Add images under `screenshots/` and keep these captions.
+
 ![[Pasted image 20261218051955.png]]
 - **Figure 1:** Event 4720, user account created (`labuser`).
 
