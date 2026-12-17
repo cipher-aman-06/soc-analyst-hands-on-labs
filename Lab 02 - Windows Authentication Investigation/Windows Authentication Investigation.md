@@ -77,5 +77,5 @@ Some events are not recorded by default, so I enabled them first:
 ## What I learned
 - **Event ID to action mapping:** Windows turns every major action into a searchable fingerprint—`4624`/`4625` track logons, `4688` exposes executed processes, `4698` flags new scheduled tasks, and `4720`/`4726` audit account creation and deletion.
 - **Logon Type:** It reveals _how_ a user authenticated rather than just _who_—for example, `Type 2` means a physical/console sign-in at the keyboard, helping separate local logins from remote attacks.
-- [What Status/Sub Status tells you in a 4625]
-- [Why some events needed settings enabled first]
+- **Status / Sub Status in 4625:** They pinpoint _why_ a login failed (e.g., wrong password vs. nonexistent user vs. locked account), letting you quickly tell a typo apart from a brute-force or account-enumeration attempt.
+- **Why settings had to be enabled first:** Windows skips high-volume telemetry like process creation (`4688`) with command lines and scheduled tasks (`4698`) by default to save space, so proactive auditing is required before an incident happens—not after.
