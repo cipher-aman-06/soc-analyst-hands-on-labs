@@ -59,8 +59,9 @@ Some events are not recorded by default, so I enabled them first:
 
 ## Screenshots
 > Add images under `screenshots/` and keep these captions.
-
+![[Pasted image 20261218051955.png]]
 - **Figure 1:** Event 4720, user account created (`labuser`).
+
 - **Figure 2:** Event 4624, successful logon (Logon Type visible).
 - **Figure 3:** Event 4625, failed logon (Status and Sub Status visible).
 - **Figure 4:** Event 4688, PowerShell process creation with the command line.
