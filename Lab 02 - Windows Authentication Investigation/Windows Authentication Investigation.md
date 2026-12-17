@@ -75,7 +75,7 @@ Some events are not recorded by default, so I enabled them first:
 **Example triage:** an alert shows 6 failed logons for `admin` in one minute, then a success. I would check the source address and logon type, then look for 4688 (what ran next), 4720 (new account), and 4698 (new task) around that time. If they exist, I would escalate.
 
 ## What I learned
-- [Event ID to action mapping, in your own words]
-- [What Logon Type means and one example]
+- **Event ID to action mapping:** Windows turns every major action into a searchable fingerprint—`4624`/`4625` track logons, `4688` exposes executed processes, `4698` flags new scheduled tasks, and `4720`/`4726` audit account creation and deletion.
+- **Logon Type:** It reveals _how_ a user authenticated rather than just _who_—for example, `Type 2` means a physical/console sign-in at the keyboard, helping separate local logins from remote attacks.
 - [What Status/Sub Status tells you in a 4625]
 - [Why some events needed settings enabled first]
