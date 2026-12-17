@@ -23,6 +23,8 @@ Some events are not recorded by default, so I enabled them first:
 | 4624 / 4625 (logon success / failure) | Audit Logon                                     | `auditpol` (already on by default)                                  |
 ![[Pasted image 20261217224555.png]]
 
+![[Pasted image 20261217230720.png]]
+
 
 [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
 
