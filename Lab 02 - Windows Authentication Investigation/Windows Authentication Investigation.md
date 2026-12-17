@@ -1,52 +1,52 @@
-# Lab 02 — Windows Authentication Investigation
 
+---
 ## Objective
 Generate common Windows activity in a test VM (logins, failed logins, new user, PowerShell, service change, scheduled task) and find the matching events in Windows Event Viewer by Event ID: 4624, 4625, 4688, 4698, 4720. The goal is to learn what each action looks like in the logs, so I can recognise suspicious activity as a SOC analyst.
 
 ## Environment
-| Item | Detail |
-|---|---|
-| Host machine | Laptop (Dell Vostro, Ryzen 3, 24 GB RAM) |
-| Virtualization | VirtualBox [version] |
-| Guest OS | Windows 11 Enterprise Evaluation [version/build] |
-| VM resources | [RAM] MB RAM, [N] CPU, [N] GB disk |
-| Accounts | `[admin account]` (administrator), `labuser` (standard test user) |
-| Tool used | Event Viewer (`eventvwr.msc`), PowerShell `Get-WinEvent` |
+| Item           | Detail                                                            |
+| -------------- | ----------------------------------------------------------------- |
+| Host machine   | Laptop (Dell Vostro, Ryzen 3, 24 GB RAM)                          |
+| Virtualization | VirtualBox [version]                                              |
+| Guest OS       | Windows 11 Enterprise Evaluation [version/build]                  |
+| VM resources   | [RAM] MB RAM, [N] CPU, [N] GB disk                                |
+| Accounts       | `[admin account]` (administrator), `labuser` (standard test user) |
+| Tool used      | Event Viewer (`eventvwr.msc`), PowerShell `Get-WinEvent`          |
 
 ## Setup: logging I turned on
 Some events are not recorded by default, so I enabled them first:
 
-| Event | Setting enabled | How |
-|---|---|---|
-| 4688 (process created) | Audit Process Creation + command line in events | `auditpol` + registry value `ProcessCreationIncludeCmdLine_Enabled` |
-| 4698 (scheduled task created) | Audit Other Object Access Events | `auditpol` |
-| 4720 / 4726 (user created / deleted) | Audit User Account Management | `auditpol` (already on by default) |
-| 4624 / 4625 (logon success / failure) | Audit Logon | `auditpol` (already on by default) |
+| Event                                 | Setting enabled                                 | How                                                                 |
+| ------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------- |
+| 4688 (process created)                | Audit Process Creation + command line in events | `auditpol` + registry value `ProcessCreationIncludeCmdLine_Enabled` |
+| 4698 (scheduled task created)         | Audit Other Object Access Events                | `auditpol`                                                          |
+| 4720 / 4726 (user created / deleted)  | Audit User Account Management                   | `auditpol` (already on by default)                                  |
+| 4624 / 4625 (logon success / failure) | Audit Logon                                     | `auditpol` (already on by default)                                  |
 
 [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
 
 ## Actions performed
-| # | Action | Command / steps | Time (VM clock) |
-|---|---|---|---|
-| 1 | Create user `labuser` | `net user labuser <password> /add` | [hh:mm:ss] |
-| 2 | Successful login as `labuser` | Signed in at the login screen | [hh:mm:ss] |
-| 3 | Failed logins (wrong password x [N]) | Locked screen, typed wrong password | [hh:mm:ss] |
-| 4 | Run PowerShell | `powershell.exe -NoProfile -Command "whoami; hostname"` | [hh:mm:ss] |
-| 5 | Stop/start a service | `Stop-Service Spooler` / `Start-Service Spooler` | [hh:mm:ss] |
-| 6 | Create scheduled task | `schtasks /create /tn "LabTask" ...` | [hh:mm:ss] |
-| 7 | Create and delete a user | `net user deleteme ... /add` then `/delete` | [hh:mm:ss] |
-| 8 | Open Event Viewer and search | Windows Logs → Security → Filter Current Log | [hh:mm:ss] |
+| #   | Action                               | Command / steps                                         | Time (VM clock) |
+| --- | ------------------------------------ | ------------------------------------------------------- | --------------- |
+| 1   | Create user `labuser`                | `net user labuser <password> /add`                      | [hh:mm:ss]      |
+| 2   | Successful login as `labuser`        | Signed in at the login screen                           | [hh:mm:ss]      |
+| 3   | Failed logins (wrong password x [N]) | Locked screen, typed wrong password                     | [hh:mm:ss]      |
+| 4   | Run PowerShell                       | `powershell.exe -NoProfile -Command "whoami; hostname"` | [hh:mm:ss]      |
+| 5   | Stop/start a service                 | `Stop-Service Spooler` / `Start-Service Spooler`        | [hh:mm:ss]      |
+| 6   | Create scheduled task                | `schtasks /create /tn "LabTask" ...`                    | [hh:mm:ss]      |
+| 7   | Create and delete a user             | `net user deleteme ... /add` then `/delete`             | [hh:mm:ss]      |
+| 8   | Open Event Viewer and search         | Windows Logs → Security → Filter Current Log            | [hh:mm:ss]      |
 
 ## Events found
-| Event ID | Log | What it means | Key fields I read | Time |
-|---|---|---|---|---|
-| 4720 | Security | A user account was created | New Account name: `labuser`; Subject (who created it): [admin] | [ ] |
-| 4624 | Security | Successful logon | Account: `labuser`; Logon Type: [2]; Logon ID: [ ] | [ ] |
-| 4625 | Security | Failed logon | Account: `labuser`; Logon Type: [ ]; Status / Sub Status: [ ] | [ ] |
-| 4688 | Security | A new process was created | New Process Name: `powershell.exe`; Command Line: [ ]; Creator: [ ] | [ ] |
-| 4698 | Security | A scheduled task was created | Task Name: `\LabTask`; Subject: [ ] | [ ] |
-| 4726 (bonus) | Security | A user account was deleted | Target account: `deleteme` | [ ] |
-| 7036 (bonus) | System | Service entered stopped/running state | Service: Print Spooler | [ ] |
+| Event ID     | Log      | What it means                         | Key fields I read                                                   | Time |
+| ------------ | -------- | ------------------------------------- | ------------------------------------------------------------------- | ---- |
+| 4720         | Security | A user account was created            | New Account name: `labuser`; Subject (who created it): [admin]      | [ ]  |
+| 4624         | Security | Successful logon                      | Account: `labuser`; Logon Type: [2]; Logon ID: [ ]                  | [ ]  |
+| 4625         | Security | Failed logon                          | Account: `labuser`; Logon Type: [ ]; Status / Sub Status: [ ]       | [ ]  |
+| 4688         | Security | A new process was created             | New Process Name: `powershell.exe`; Command Line: [ ]; Creator: [ ] | [ ]  |
+| 4698         | Security | A scheduled task was created          | Task Name: `\LabTask`; Subject: [ ]                                 | [ ]  |
+| 4726 (bonus) | Security | A user account was deleted            | Target account: `deleteme`                                          | [ ]  |
+| 7036 (bonus) | System   | Service entered stopped/running state | Service: Print Spooler                                              | [ ]  |
 
 ## Screenshots
 > Add images under `screenshots/` and keep these captions.
