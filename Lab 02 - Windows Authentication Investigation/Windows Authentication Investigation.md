@@ -7,7 +7,7 @@ Generate common Windows activity in a test VM (logins, failed logins, new user, 
 | Item           | Detail                                                            |
 | -------------- | ----------------------------------------------------------------- |
 | Host machine   | Laptop (Dell Vostro, Ryzen 3, 24 GB RAM)                          |
-| Virtualization | VirtualBox [version]                                              |
+| Virtualization | VirtualBox                                                        |
 | Guest OS       | Windows 11 Enterprise Evaluation [version/build]                  |
 | VM resources   | [RAM] MB RAM, [N] CPU, [N] GB disk                                |
 | Accounts       | `[admin account]` (administrator), `labuser` (standard test user) |
