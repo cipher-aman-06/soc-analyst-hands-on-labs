@@ -29,9 +29,9 @@ Some events are not recorded by default, so I enabled them first:
 
 ![[Pasted image 20261217231004.png]]
 
-![[Pasted image 20261217231440.png]]
-
 ![[Pasted image 20261217231257.png]]
+
+![[Pasted image 20261217231524.png]]
 
 [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
 
