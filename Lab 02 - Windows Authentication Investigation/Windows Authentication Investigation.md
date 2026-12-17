@@ -21,6 +21,8 @@ Some events are not recorded by default, so I enabled them first:
 | 4698 (scheduled task created)         | Audit Other Object Access Events                | `auditpol`                                                          |
 | 4720 / 4726 (user created / deleted)  | Audit User Account Management                   | `auditpol` (already on by default)                                  |
 | 4624 / 4625 (logon success / failure) | Audit Logon                                     | `auditpol` (already on by default)                                  |
+![[Pasted image 20261217224555.png]]
+
 
 [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
 
