@@ -1,42 +1,82 @@
+# Lab 02 — Windows Authentication Investigation
 
----
 ## Objective
 Generate common Windows activity in a test VM (logins, failed logins, new user, PowerShell, service change, scheduled task) and find the matching events in Windows Event Viewer by Event ID: 4624, 4625, 4688, 4698, 4720. The goal is to learn what each action looks like in the logs, so I can recognise suspicious activity as a SOC analyst.
+
 ## Environment
+| Item | Detail |
+|---|---|
+| Host machine | Laptop (Dell Vostro, Ryzen 3, 24 GB RAM) |
+| Virtualization | VirtualBox [version] |
+| Guest OS | Windows 11 Enterprise Evaluation [version/build] |
+| VM resources | [RAM] MB RAM, [N] CPU, [N] GB disk |
+| Accounts | `[admin account]` (administrator), `labuser` (standard test user) |
+| Tool used | Event Viewer (`eventvwr.msc`), PowerShell `Get-WinEvent` |
 
-| Item           | Details                                                       |
-| -------------- | ------------------------------------------------------------- |
-| Host Machine   | Laptop (Dell Vostro, Ryzen 3, 24GB RAM)                       |
-| Vistualization | VirtualBox                                                    |
-| Guest OS       | Windows 11 Home Version 26H2                                  |
-| Accounts       | `bruce wayne` (administrator), `labuser` (standard test user) |
-| Tool used      | Event Viewer (`eventvwr.msc`), PowerShell `Get-WinEvent`      |
-## Setup : Logging I turned on
-Some events are not recorded by default, so I enabled them first :
+## Setup: logging I turned on
+Some events are not recorded by default, so I enabled them first:
 
-| Event                                 | Setting enabled                                 | How                                                                    |
-| ------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------- |
-| 4688 (process created)                | Audit Process Creation + command line in events | `auditpol` + registry value<br>`ProcessCreationIncludeCmdLine_Enabled` |
-| 4698 (scheduled task created)         | Audit Other Object Access Events                | `auditpol`                                                             |
-| 4720 / 4726 (user created / deleted)  | Audit User Account Management                   | `auditpol`(already on by default)                                      |
-| 4624 / 4625 (logon success / failure) | Audit Logon                                     | `auditpol`(already on by default)                                      |
- [Paste the commands you ran and a screenshot of the `auditpol /get` output.]
-## Action Performed
+| Event | Setting enabled | How |
+|---|---|---|
+| 4688 (process created) | Audit Process Creation + command line in events | `auditpol` + registry value `ProcessCreationIncludeCmdLine_Enabled` |
+| 4698 (scheduled task created) | Audit Other Object Access Events | `auditpol` |
+| 4720 / 4726 (user created / deleted) | Audit User Account Management | `auditpol` (already on by default) |
+| 4624 / 4625 (logon success / failure) | Audit Logon | `auditpol` (already on by default) |
 
-| S. No. | Action                               | Command / Steps                                         |
-| ------ | ------------------------------------ | ------------------------------------------------------- |
-| 1.     | Create user `labuser`                | `net user labuser <password> /add`                      |
-| 2.     | Successful login as `labuser`        | Signed in at the login screen                           |
-| 3.     | Failed logins (wrong   password x 5) | Locked screen, typed wrong password                     |
-| 4.     | Run Powershell                       | `powershell.exe -NoProfile -Command "whoami; hostname"` |
-| 5.     | Stop/Start a service                 | `Stop-Service Spooler / Start-Service Spooler`          |
-| 6.     | Create scheduled task                | `schtasks /create /tn "LabTask" ...`                    |
-| 7.     | Create and delete a user             | `net user deleteme ... /add` then `/delete`             |
-| 8.     | Open Event Viewer and search         | Windows Logs → Security → Filter Current Log            |
-## Event Found
+[Paste the commands you ran and a screenshot of the `auditpol /get` output.]
 
-| Event ID | Log      | What it means              | Key fields I read                                                   | Time |
-| -------- | -------- | -------------------------- | ------------------------------------------------------------------- | ---- |
-| 4720     | Security | A user account was created | New Account name : `labuser`; Subject (who created it): bruce wayne |      |
-| 4624     | Security | Successful logon           | Account : `labuser`; Logon Type : 2; Logon ID : [ID]                |      |
-| 4625     | Security | Failed Logon               | Account : `labuser`; Logon Type :                                   |      |
+## Actions performed
+| # | Action | Command / steps | Time (VM clock) |
+|---|---|---|---|
+| 1 | Create user `labuser` | `net user labuser <password> /add` | [hh:mm:ss] |
+| 2 | Successful login as `labuser` | Signed in at the login screen | [hh:mm:ss] |
+| 3 | Failed logins (wrong password x [N]) | Locked screen, typed wrong password | [hh:mm:ss] |
+| 4 | Run PowerShell | `powershell.exe -NoProfile -Command "whoami; hostname"` | [hh:mm:ss] |
+| 5 | Stop/start a service | `Stop-Service Spooler` / `Start-Service Spooler` | [hh:mm:ss] |
+| 6 | Create scheduled task | `schtasks /create /tn "LabTask" ...` | [hh:mm:ss] |
+| 7 | Create and delete a user | `net user deleteme ... /add` then `/delete` | [hh:mm:ss] |
+| 8 | Open Event Viewer and search | Windows Logs → Security → Filter Current Log | [hh:mm:ss] |
+
+## Events found
+| Event ID | Log | What it means | Key fields I read | Time |
+|---|---|---|---|---|
+| 4720 | Security | A user account was created | New Account name: `labuser`; Subject (who created it): [admin] | [ ] |
+| 4624 | Security | Successful logon | Account: `labuser`; Logon Type: [2]; Logon ID: [ ] | [ ] |
+| 4625 | Security | Failed logon | Account: `labuser`; Logon Type: [ ]; Status / Sub Status: [ ] | [ ] |
+| 4688 | Security | A new process was created | New Process Name: `powershell.exe`; Command Line: [ ]; Creator: [ ] | [ ] |
+| 4698 | Security | A scheduled task was created | Task Name: `\LabTask`; Subject: [ ] | [ ] |
+| 4726 (bonus) | Security | A user account was deleted | Target account: `deleteme` | [ ] |
+| 7036 (bonus) | System | Service entered stopped/running state | Service: Print Spooler | [ ] |
+
+## Screenshots
+> Add images under `screenshots/` and keep these captions.
+
+- **Figure 1:** Event 4720, user account created (`labuser`).
+- **Figure 2:** Event 4624, successful logon (Logon Type visible).
+- **Figure 3:** Event 4625, failed logon (Status and Sub Status visible).
+- **Figure 4:** Event 4688, PowerShell process creation with the command line.
+- **Figure 5:** Event 4698, scheduled task created (task name visible).
+- **Figure 6:** Events 4726 and 7036 (bonus), or the filtered Event Viewer list.
+
+## Observations
+- **Failed then successful logon:** I saw [N] failed logons (4625) for `labuser` within [time], followed by a successful logon (4624). In a real environment, this pattern can mean someone guessed a password.
+- **Same action, different logs:** user and logon events are in the Security log, but service start/stop events are in the System log.
+- **Command-line logging:** 4688 shows the full command, including anything typed in it. [Describe what you saw, and why this is both useful and sensitive.]
+- [Add one thing you noticed that surprised you.]
+
+## How this applies in a SOC
+| Event | Suspicious when | Possible attack technique (MITRE ATT&CK) |
+|---|---|---|
+| 4625 many times, then 4624 | Many failures for one account in a short time, then a success | Brute force (T1110) |
+| 4720 | A new account nobody requested, especially outside business hours | Create account (T1136) |
+| 4698 | A new scheduled task running an unknown program | Scheduled task persistence (T1053.005) |
+| 4688 | `powershell.exe` with encoded or hidden-window commands | PowerShell execution (T1059.001) |
+
+**Example triage:** an alert shows 6 failed logons for `admin` in one minute, then a success. I would check the source address and logon type, then look for 4688 (what ran next), 4720 (new account), and 4698 (new task) around that time. If they exist, I would escalate.
+
+## What I learned
+- [Event ID to action mapping, in your own words]
+- [What Logon Type means and one example]
+- [What Status/Sub Status tells you in a 4625]
+- [Why some events needed settings enabled first]
+- Next: practise the same analysis in a SIEM.
