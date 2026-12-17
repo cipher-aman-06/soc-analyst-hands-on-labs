@@ -4,14 +4,13 @@
 Generate common Windows activity in a test VM (logins, failed logins, new user, PowerShell, service change, scheduled task) and find the matching events in Windows Event Viewer by Event ID: 4624, 4625, 4688, 4698, 4720. The goal is to learn what each action looks like in the logs, so I can recognise suspicious activity as a SOC analyst.
 
 ## Environment
-| Item           | Detail                                                            |
-| -------------- | ----------------------------------------------------------------- |
-| Host machine   | Laptop (Dell Vostro, Ryzen 3, 24 GB RAM)                          |
-| Virtualization | VirtualBox                                                        |
-| Guest OS       | Windows 11 Enterprise Evaluation [version/build]                  |
-| VM resources   | [RAM] MB RAM, [N] CPU, [N] GB disk                                |
-| Accounts       | `[admin account]` (administrator), `labuser` (standard test user) |
-| Tool used      | Event Viewer (`eventvwr.msc`), PowerShell `Get-WinEvent`          |
+| Item           | Detail                                                        |
+| -------------- | ------------------------------------------------------------- |
+| Host machine   | Laptop (Dell Vostro, Ryzen 3, 24 GB RAM)                      |
+| Virtualization | VirtualBox                                                    |
+| Guest OS       | Windows 11 Home Version 26H2                                  |
+| Accounts       | `bruce wayne` (administrator), `labuser` (standard test user) |
+| Tool used      | Event Viewer (`eventvwr.msc`), PowerShell `Get-WinEvent`      |
 
 ## Setup: logging I turned on
 Some events are not recorded by default, so I enabled them first:
