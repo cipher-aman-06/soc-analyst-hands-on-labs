@@ -35,16 +35,16 @@ Some events are not recorded by default, so I enabled them first:
 ![[Pasted image 20261217231603.png]]
 ![[Pasted image 20261217231647.png]]
 ## Actions performed
-| #   | Action                               | Command / steps                                         | Time (VM clock) |
-| --- | ------------------------------------ | ------------------------------------------------------- | --------------- |
-| 1   | Create user `labuser`                | `net user labuser <password> /add`                      | [hh:mm:ss]      |
-| 2   | Successful login as `labuser`        | Signed in at the login screen                           | [hh:mm:ss]      |
-| 3   | Failed logins (wrong password x [N]) | Locked screen, typed wrong password                     | [hh:mm:ss]      |
-| 4   | Run PowerShell                       | `powershell.exe -NoProfile -Command "whoami; hostname"` | [hh:mm:ss]      |
-| 5   | Stop/start a service                 | `Stop-Service Spooler` / `Start-Service Spooler`        | [hh:mm:ss]      |
-| 6   | Create scheduled task                | `schtasks /create /tn "LabTask" ...`                    | [hh:mm:ss]      |
-| 7   | Create and delete a user             | `net user deleteme ... /add` then `/delete`             | [hh:mm:ss]      |
-| 8   | Open Event Viewer and search         | Windows Logs → Security → Filter Current Log            | [hh:mm:ss]      |
+| #   | Action                             | Command / steps                                         | Time (VM clock) |
+| --- | ---------------------------------- | ------------------------------------------------------- | --------------- |
+| 1   | Create user `labuser`              | `net user labuser <password> /add`                      | [hh:mm:ss]      |
+| 2   | Successful login as `labuser`      | Signed in at the login screen                           | [hh:mm:ss]      |
+| 3   | Failed logins (wrong password x 5) | Locked screen, typed wrong password                     | [hh:mm:ss]      |
+| 4   | Run PowerShell                     | `powershell.exe -NoProfile -Command "whoami; hostname"` | [hh:mm:ss]      |
+| 5   | Stop/start a service               | `Stop-Service Spooler` / `Start-Service Spooler`        | [hh:mm:ss]      |
+| 6   | Create scheduled task              | `schtasks /create /tn "LabTask" ...`                    | [hh:mm:ss]      |
+| 7   | Create and delete a user           | `net user deleteme ... /add` then `/delete`             | [hh:mm:ss]      |
+| 8   | Open Event Viewer and search       | Windows Logs → Security → Filter Current Log            | [hh:mm:ss]      |
 
 ## Events found
 | Event ID     | Log      | What it means                         | Key fields I read                                                   | Time |
