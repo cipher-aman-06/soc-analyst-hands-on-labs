@@ -79,8 +79,8 @@ Some events are not recorded by default, so I enabled them first:
 ## Observations
 - **Failed then successful logon:** I saw 5 failed logons (4625) for `labuser` within 2 min, followed by a successful logon (4624). In a real environment, this pattern can mean someone guessed a password.
 - **Same action, different logs:** user and logon events are in the Security log, but service start/stop events are in the System log.
-- **Command-line logging:** 4688 shows the full command, including anything typed in it. [Describe what you saw, and why this is both useful and sensitive.]
-- [Add one thing you noticed that surprised you.]
+- **Command-line logging:** 4688 shows the full command, including anything typed in it. I saw the exact `powershell.exe -NoProfile -Command "whoami; hostname"` string—which is gold for spotting malicious commands, but risky because any plaintext passwords typed into commands get logged too.
+- **Noise vs. signal:** I was surprised by how fast the Security log fills up with background system events, making filters (`Event ID`) essential to find real activity.
 
 ## How this applies in a SOC
 | Event | Suspicious when | Possible attack technique (MITRE ATT&CK) |
@@ -95,5 +95,5 @@ Some events are not recorded by default, so I enabled them first:
 ## What I learned
 - **Event ID to action mapping:** Windows turns every major action into a searchable fingerprint—`4624`/`4625` track logons, `4688` exposes executed processes, `4698` flags new scheduled tasks, and `4720`/`4726` audit account creation and deletion.
 - **Logon Type:** It reveals _how_ a user authenticated rather than just _who_—for example, `Type 2` means a physical/console sign-in at the keyboard, helping separate local logins from remote attacks.
-- **Status / Sub Status in 4625:** They pinpoint _why_ a login failed (e.g., wrong password vs. nonexistent user vs. locked account), letting you quickly tell a typo apart from a brute-force or account-enumeration attempt.
+- **Status / Sub Status in 4625:** They pinpoint _why_ a login failed (e.g., wrong password vs. non existent user vs. locked account), letting you quickly tell a typo apart from a brute-force or account-enumeration attempt.
 - **Why settings had to be enabled first:** Windows skips high-volume telemetry like process creation (`4688`) with command lines and scheduled tasks (`4698`) by default to save space, so proactive auditing is required before an incident happens—not after.
