@@ -71,7 +71,7 @@ Some events are not recorded by default, so I enabled them first:
 ![[Pasted image 20261218071614.png]]
 
 - **Figure 5:** Event 4698, scheduled task created (task name visible).
-
+![[Pasted image 20261218073306.png]]
 
 - **Figure 6:** Events 4726 and 7036 (bonus), or the filtered Event Viewer list.
 
