@@ -51,7 +51,7 @@ Some events are not recorded by default, so I enabled them first:
 | ------------ | -------- | ---------------------------- | ------------------------------------------------------------------- |
 | 4720         | Security | A user account was created   | New Account name: `labuser`; Subject (who created it): bruce wayne  |
 | 4624         | Security | Successful logon             | Account: `labuser`; Logon Type: [5]; Logon ID: [ 0x3E7 ]            |
-| 4625         | Security | Failed logon                 | Account: `labuser`; Logon Type: [ ]; Status / Sub Status: [ ]       |
+| 4625         | Security | Failed logon                 | Account: `labuser`; Logon Type: [2]; Status / Sub Status: [ ]       |
 | 4688         | Security | A new process was created    | New Process Name: `powershell.exe`; Command Line: [ ]; Creator: [ ] |
 | 4698         | Security | A scheduled task was created | Task Name: `\LabTask`; Subject: [ ]                                 |
 | 4726 (bonus) | Security | A user account was deleted   | Target account: `deleteme`                                          |
