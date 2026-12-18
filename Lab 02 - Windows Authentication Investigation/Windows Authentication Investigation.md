@@ -74,10 +74,10 @@ Some events are not recorded by default, so I enabled them first:
 ![[Pasted image 20261218073306.png]]
 
 - **Figure 6:** Events 4726 (bonus), or the filtered Event Viewer list.
-
+![[Pasted image 20261218074040.png]]
 
 ## Observations
-- **Failed then successful logon:** I saw [N] failed logons (4625) for `labuser` within [time], followed by a successful logon (4624). In a real environment, this pattern can mean someone guessed a password.
+- **Failed then successful logon:** I saw 5 failed logons (4625) for `labuser` within [time], followed by a successful logon (4624). In a real environment, this pattern can mean someone guessed a password.
 - **Same action, different logs:** user and logon events are in the Security log, but service start/stop events are in the System log.
 - **Command-line logging:** 4688 shows the full command, including anything typed in it. [Describe what you saw, and why this is both useful and sensitive.]
 - [Add one thing you noticed that surprised you.]
