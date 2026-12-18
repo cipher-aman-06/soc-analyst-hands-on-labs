@@ -60,7 +60,7 @@ Some events are not recorded by default, so I enabled them first:
 ## Screenshots
 
 - **Figure 1:** Event 4720, user account created (`labuser`).
-
+![[Pasted image 20261218072233.png]]
 
 - **Figure 2:** Event 4624, successful logon (Logon Type visible).![[Pasted image 20261218053508.png]]
 
@@ -72,7 +72,9 @@ Some events are not recorded by default, so I enabled them first:
 
 - **Figure 5:** Event 4698, scheduled task created (task name visible).
 
+
 - **Figure 6:** Events 4726 and 7036 (bonus), or the filtered Event Viewer list.
+
 
 ## Observations
 - **Failed then successful logon:** I saw [N] failed logons (4625) for `labuser` within [time], followed by a successful logon (4624). In a real environment, this pattern can mean someone guessed a password.
