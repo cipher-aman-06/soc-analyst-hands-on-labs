@@ -60,8 +60,11 @@ Some events are not recorded by default, so I enabled them first:
 ## Screenshots
 
 - **Figure 1:** Event 4720, user account created (`labuser`).![[Pasted image 20261218051955.png]]
+
 - **Figure 2:** Event 4624, successful logon (Logon Type visible).![[Pasted image 20261218053508.png]]
+
 - **Figure 3:** Event 4625, failed logon (Status and Sub Status visible).
+
 - **Figure 4:** Event 4688, PowerShell process creation with the command line.
 - **Figure 5:** Event 4698, scheduled task created (task name visible).
 - **Figure 6:** Events 4726 and 7036 (bonus), or the filtered Event Viewer list.
