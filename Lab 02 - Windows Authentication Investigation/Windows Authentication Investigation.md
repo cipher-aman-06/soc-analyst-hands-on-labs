@@ -35,27 +35,26 @@ Some events are not recorded by default, so I enabled them first:
 ![[Pasted image 20261217231603.png]]
 ![[Pasted image 20261217231647.png]]
 ## Actions performed
-| #   | Action                             | Command / steps                                         | Time (VM clock) |
-| --- | ---------------------------------- | ------------------------------------------------------- | --------------- |
-| 1   | Create user `labuser`              | `net user labuser <password> /add`                      | [hh:mm:ss]      |
-| 2   | Successful login as `labuser`      | Signed in at the login screen                           | [hh:mm:ss]      |
-| 3   | Failed logins (wrong password x 5) | Locked screen, typed wrong password                     | [hh:mm:ss]      |
-| 4   | Run PowerShell                     | `powershell.exe -NoProfile -Command "whoami; hostname"` | [hh:mm:ss]      |
-| 5   | Stop/start a service               | `Stop-Service Spooler` / `Start-Service Spooler`        | [hh:mm:ss]      |
-| 6   | Create scheduled task              | `schtasks /create /tn "LabTask" ...`                    | [hh:mm:ss]      |
-| 7   | Create and delete a user           | `net user deleteme ... /add` then `/delete`             | [hh:mm:ss]      |
-| 8   | Open Event Viewer and search       | Windows Logs → Security → Filter Current Log            | [hh:mm:ss]      |
+| #   | Action                             | Command / steps                                         |
+| --- | ---------------------------------- | ------------------------------------------------------- |
+| 1   | Create user `labuser`              | `net user labuser <password> /add`                      |
+| 2   | Successful login as `labuser`      | Signed in at the login screen                           |
+| 3   | Failed logins (wrong password x 5) | Locked screen, typed wrong password                     |
+| 4   | Run PowerShell                     | `powershell.exe -NoProfile -Command "whoami; hostname"` |
+| 5   | Stop/start a service               | `Stop-Service Spooler` / `Start-Service Spooler`        |
+| 6   | Create scheduled task              | `schtasks /create /tn "LabTask" ...`                    |
+| 7   | Create and delete a user           | `net user deleteme ... /add` then `/delete`             |
+| 8   | Open Event Viewer and search       | Windows Logs → Security → Filter Current Log            |
 
 ## Events found
-| Event ID     | Log      | What it means                         | Key fields I read                                                   | Time |
-| ------------ | -------- | ------------------------------------- | ------------------------------------------------------------------- | ---- |
-| 4720         | Security | A user account was created            | New Account name: `labuser`; Subject (who created it): bruce wayne  | [ ]  |
-| 4624         | Security | Successful logon                      | Account: `labuser`; Logon Type: [2]; Logon ID: [ ]                  | [ ]  |
-| 4625         | Security | Failed logon                          | Account: `labuser`; Logon Type: [ ]; Status / Sub Status: [ ]       | [ ]  |
-| 4688         | Security | A new process was created             | New Process Name: `powershell.exe`; Command Line: [ ]; Creator: [ ] | [ ]  |
-| 4698         | Security | A scheduled task was created          | Task Name: `\LabTask`; Subject: [ ]                                 | [ ]  |
-| 4726 (bonus) | Security | A user account was deleted            | Target account: `deleteme`                                          | [ ]  |
-| 7036 (bonus) | System   | Service entered stopped/running state | Service: Print Spooler                                              | [ ]  |
+| Event ID     | Log      | What it means                | Key fields I read                                                   | Time          |
+| ------------ | -------- | ---------------------------- | ------------------------------------------------------------------- | ------------- |
+| 4720         | Security | A user account was created   | New Account name: `labuser`; Subject (who created it): bruce wayne  | [ 7:06:31 AM] |
+| 4624         | Security | Successful logon             | Account: `labuser`; Logon Type: [2]; Logon ID: [ ]                  | [ ]           |
+| 4625         | Security | Failed logon                 | Account: `labuser`; Logon Type: [ ]; Status / Sub Status: [ ]       | [ ]           |
+| 4688         | Security | A new process was created    | New Process Name: `powershell.exe`; Command Line: [ ]; Creator: [ ] | [ ]           |
+| 4698         | Security | A scheduled task was created | Task Name: `\LabTask`; Subject: [ ]                                 | [ ]           |
+| 4726 (bonus) | Security | A user account was deleted   | Target account: `deleteme`                                          | [ ]           |
 
 ## Screenshots
 
