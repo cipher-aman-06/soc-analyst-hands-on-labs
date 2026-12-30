@@ -27,7 +27,7 @@ To simulate password guessing and follow-on activity against a Linux account ove
 
 **SSH service running**
 
-![SSH service active and running](images/image-558c99402ab1d7db.png)
+
 
 **System details**
 
