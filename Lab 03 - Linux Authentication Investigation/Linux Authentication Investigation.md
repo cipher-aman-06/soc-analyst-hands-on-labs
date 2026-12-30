@@ -127,7 +127,7 @@ To simulate password guessing and follow-on activity against a Linux account ove
 
 **Does journalctl agree with auth.log?** Yes. The journal shows the same 9 failed passwords and the same accepted login at 17:53:40.
 
-
+![[s14.png]]
 
 ## Timeline
 
@@ -144,7 +144,7 @@ To simulate password guessing and follow-on activity against a Linux account ove
 
 Only one accepted login appears, so the later sudo commands are consistent with the 17:53:40 session still being open. Unrelated admin activity by bruce\_wayne (package updates, log reading, evidence copy at 18:22:41) is excluded.
 
-![Timeline command output from the evidence copy](images/image-16012e10989bd523.png)
+![[timeline.png]]
 
 ## Indicators
 
@@ -178,7 +178,7 @@ Only one accepted login appears, so the later sudo commands are consistent with 
 
 Test accounts removed after evidence was collected.
 
-![Test accounts removed and labuser no longer exists](images/image-6f0c090d516e70ad.png)
+![[s15 1.png]]
 
 ## What I learned
 
