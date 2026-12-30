@@ -60,7 +60,7 @@ To simulate password guessing and follow-on activity against a Linux account ove
 
 ![[s6.0.png]]
 
-
+![[s6.1.png]]
 
 ## Method
 
@@ -74,7 +74,7 @@ To simulate password guessing and follow-on activity against a Linux account ove
 
 **Evidence copy and hash**
 
-![Evidence copy and SHA-256 hash](images/image-cc1483f623f77493.png)
+![[s7.png]]
 
 ## Findings
 
@@ -84,7 +84,7 @@ To simulate password guessing and follow-on activity against a Linux account ove
 **Source address:** 127.0.0.1\
 **First and last failure:** 17:49:38 to 17:53:09, 9 failed passwords (3 per account)
 
-![Failed and invalid SSH logins](images/image-f92579a72613d44c.png)
+![[s8.png]]
 
 ### Q2. Did anyone get in?
 
@@ -92,7 +92,7 @@ To simulate password guessing and follow-on activity against a Linux account ove
 **Time:** 17:53:40, 31 seconds after the last failure\
 **Method:** password (source port 48576)
 
-![Accepted login for labuser](images/image-afe6c644565a95d4.png)
+![[s9.png]]
 
 ### Q3. What ran as admin?
 
@@ -103,7 +103,7 @@ To simulate password guessing and follow-on activity against a Linux account ove
 - 18:00:50, labuser: `cat /etc/shadow`
 - 18:01:09, labuser: `useradd -m backupsvc`
 
-![sudo commands involving labuser](images/image-504776c4fabe82ea.png)
+![[s11.png]]
 
 ### Q4. What accounts or groups changed?
 
@@ -113,7 +113,7 @@ To simulate password guessing and follow-on activity against a Linux account ove
 - 17:59:59: labuser added to group sudo
 - 18:01:09: group and user backupsvc created (UID 1002, shell /bin/sh)
 
-![Account and group changes](images/image-4a0023b4d1cba87a.png)
+![[s12.png]]
 
 ### Failed attempts by source
 
@@ -121,13 +121,13 @@ To simulate password guessing and follow-on activity against a Linux account ove
 | --- | --- | --- | --- |
 | 127.0.0.1 | 9 | 0 | 9 |
 
-![9 failed attempts from 127.0.0.1](images/image-3d40346bb5c7647f.png)
+![[s13.png]]
 
 ### Second-source check
 
 **Does journalctl agree with auth.log?** Yes. The journal shows the same 9 failed passwords and the same accepted login at 17:53:40.
 
-![journalctl output for the SSH service](images/image-11ad48eb375eb9be.png)
+
 
 ## Timeline
 
