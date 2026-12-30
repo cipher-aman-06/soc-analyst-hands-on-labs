@@ -27,15 +27,15 @@ To simulate password guessing and follow-on activity against a Linux account ove
 
 **SSH service running**
 
-
+![[s1.png]]
 
 **System details**
 
-![Username, hostname, Ubuntu version and time zone](images/image-65d3ec1319eb9559.png)
+![[s2.png]]
 
 **Test account before the attack**
 
-![labuser created without sudo rights](images/image-57460c29975948b9.png)
+![[s3.png]]
 
 ## Scenario simulated
 
@@ -50,17 +50,17 @@ To simulate password guessing and follow-on activity against a Linux account ove
 
 **Failed login attempt**
 
-![Three failed SSH password attempts](images/image-43ea1b4210327fd8.png)
+![[s4.png]]
 
 **sudo refused**
 
-![sudo refused for labuser](images/image-e836acf2315033c8.png)
+![[s5.png]]
 
 **Admin actions after escalation** (user password hashes not shown)
 
-![S6a: /etc/shadow read with sudo](images/image-09c60664aaa0deae.png)
+![[s6.0.png]]
 
-![S6b: backupsvc account created](images/image-2b9948b98f0bcddb.png)
+
 
 ## Method
 
